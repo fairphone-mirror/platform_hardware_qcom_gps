@@ -46,4 +46,8 @@ ifeq ($(TARGET_USES_HARDWARE_QCOM_GPS),true)
     endif #BOARD_VENDOR_QCOM_LOC_PDK_FEATURE_SET
 
   endif #BOARD_VENDOR_QCOM_GPS_LOC_API_HARDWARE
+  #Introducing the msm8974
+  ifeq ($(TARGET_BOARD_PLATFORM),msm8974)
+     include $(call all-named-subdir-makefiles,msm8974)
+  endif
 endif
