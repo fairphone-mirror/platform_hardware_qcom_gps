@@ -293,6 +293,7 @@ AgpsState* AgpsReleasedState::onRsrcEvent(AgpsRsrcStatus event, void* data)
         subscriber->notifyRsrcStatus(notification);
     }
         // break;
+    [[fallthrough]];
     case RSRC_GRANTED:
     case RSRC_RELEASED:
     case RSRC_DENIED:
@@ -933,6 +934,7 @@ void DSStateMachine :: onRsrcEvent(AgpsRsrcStatus event)
             event = RSRC_DENIED;
             LOC_LOGE(" Switching event to RSRC_DENIED\n");
         }
+    [[fallthrough]];
     case RSRC_DENIED:
         mStatePtr = mStatePtr->onRsrcEvent(event, NULL);
         break;
